@@ -1,0 +1,16 @@
+[
+  {
+    "id": "first",
+    "name": "First Project",
+    "lines": ["One line about the first project."],
+    "tags": ["Python"],
+    "liveUrl": "https://first.example.org",
+    "repoUrl": "https://github.com/sample/first"
+  },
+  {
+    "id": "second",
+    "name": "Second Project",
+    "lines": ["One line about the second project.", "A second line."],
+    "liveUrl": "https://second.example.org"
+  }
+]

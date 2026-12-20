@@ -1,0 +1,78 @@
+{
+  "sections": [
+    {
+      "heading": "Summary",
+      "paragraphs": [
+        "Early-career developer who built, deployed and operates a data analytics platform that runs daily in production: Python data generation and ETL, a FastAPI service on Google Cloud Run, PostgreSQL, a BigQuery and dbt warehouse layer, and a Next.js portal. Works spec-first with AI coding assistance and checks the output with tests, CI and review."
+      ]
+    },
+    {
+      "heading": "Experience",
+      "entries": [
+        {
+          "title": "Knot Shore Analytics Platform",
+          "organization": "Self-directed project, sole developer",
+          "dates": "Feb 2026 - Present",
+          "details": "Python, SQL, PostgreSQL, FastAPI, dbt, BigQuery, Next.js, Docker, GitHub Actions, Google Cloud Run",
+          "bullets": [
+            "Built and operate a four-service analytics platform (simulation engine, ETL with anomaly flagging, FastAPI service, Next.js portal) coordinated by an orchestration repo, with contract tests between services.",
+            "Run it daily in production: a scheduled GitHub Actions pipeline generates each day's data, loads PostgreSQL on Neon, rebuilds the reporting tables, refreshes the portal and opens an issue if a run fails.",
+            "Deployed the API to Google Cloud Run with automated deploys that pass a health check before traffic moves. CI authenticates to the cloud without stored keys, using least-privilege service accounts and read-only database roles.",
+            "Built the ETL for deterministic, repeatable output with schema and data-quality checks, and added a warehouse layer: a nightly export copies 21 tables to BigQuery, where dbt models build same-store sales analysis.",
+            "Made the system report its own health: a public pipeline page shows run history, data freshness and row counts, and the site and API say when live data is unavailable instead of showing stale numbers.",
+            "Maintain 2,400+ automated tests and about 1,850 commits across five repos, with required checks on every pull request, tagged releases with changelogs, architecture decision records, runbooks and incident write-ups.",
+            "Developed spec-first with AI coding assistance: wrote the specifications and decision records, directed the work under test-first rules, and reviewed and tested changes before merge."
+          ]
+        },
+        {
+          "title": "Transaction Manager",
+          "organization": "LuxREco",
+          "location": "Saint Louis, MO",
+          "dates": "Jan 2023 - Present",
+          "bullets": [
+            "Manage real estate transactions from contract through closing, tracking deadlines and document accuracy.",
+            "Serve as a point of contact for agents and clients during each transaction.",
+            "Design marketing materials for agents and their listings."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Skills",
+      "rows": [
+        {
+          "label": "Core",
+          "value": "Python, SQL, PostgreSQL, FastAPI, Docker, GitHub Actions (CI/CD), pytest, Pydantic, Git/GitHub"
+        },
+        {
+          "label": "Used in the live project (newer to me)",
+          "value": "dbt, BigQuery, DuckDB, Parquet, data-quality checks; Google Cloud Run, Cloud Scheduler, Neon, Vercel; Workload Identity Federation, least-privilege service accounts; Next.js, React, TypeScript; semantic versioning"
+        },
+        {
+          "label": "Earlier training (LaunchCode)",
+          "value": "C#, ASP.NET Core, Entity Framework Core, JavaScript, HTML/CSS, Flask, MySQL, Agile team practice"
+        },
+        {
+          "label": "Practices",
+          "value": "spec-first AI-assisted development, contract testing, architecture decision records, runbooks, incident write-ups"
+        }
+      ]
+    },
+    {
+      "heading": "Education & training",
+      "entries": [
+        {
+          "title": "Web Development Certificate",
+          "organization": "LaunchCode",
+          "location": "Saint Louis, MO",
+          "dates": "2024",
+          "details": "Capstone, Game Hopper (Apr - May 2024): a role-playing game session website built with C#, ASP.NET Core, Entity Framework Core, JavaScript and SQL, with relational data models, multi-parameter search, full CRUD on user-to-session relationships, and image upload with database storage."
+        },
+        {
+          "title": "High School Diploma",
+          "organization": "Rock Island High School"
+        }
+      ]
+    }
+  ]
+}

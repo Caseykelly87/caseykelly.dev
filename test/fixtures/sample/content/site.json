@@ -1,0 +1,14 @@
+{
+  "name": "Sample Person",
+  "role": "Looking for a sample role.",
+  "location": "Sample City, open to remote work.",
+  "title": "Sample Person: sample role",
+  "description": "A fixture site used only by the tests.",
+  "url": "https://example.org",
+  "email": "sample@example.org",
+  "pitch": ["First sample sentence.", "Second sample sentence with <angle> & ampersand."],
+  "links": {
+    "github": "https://github.com/sample",
+    "linkedin": "https://www.linkedin.com/in/sample"
+  }
+}
