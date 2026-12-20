@@ -2,10 +2,11 @@
 // its hosting settings.
 
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, relative } from 'node:path';
 import { describe, it } from 'node:test';
 import { ROOT } from '../src/build.mjs';
+import { FIXTURE_ROOT } from './helpers.mjs';
 
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'dist']);
 const TEXT_TYPES = new Set(['.md', '.mjs', '.js', '.json', '.css', '.html', '.svg', '.txt', '.yml', '.yaml', '']);
@@ -117,5 +118,13 @@ describe('the pull request workflow', () => {
     const uses = [...workflow.matchAll(/uses: (\S+)/g)].map((m) => m[1]);
     assert.ok(uses.length > 0);
     for (const action of uses) assert.match(action, /@[0-9a-f]{40}$/, action);
+  });
+});
+
+describe('the test helpers', () => {
+  // A file URL's pathname is not a file path on Windows: it starts with
+  // a slash before the drive letter and keeps percent escapes.
+  it('name the fixture site by a path that exists on this system', () => {
+    assert.ok(existsSync(join(FIXTURE_ROOT, 'content', 'site.json')), FIXTURE_ROOT);
   });
 });
