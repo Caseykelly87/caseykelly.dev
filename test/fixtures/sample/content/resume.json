@@ -1,0 +1,26 @@
+{
+  "summary": "A sample summary.",
+  "sections": [
+    {
+      "heading": "Experience",
+      "entries": [
+        {
+          "title": "Sample Title",
+          "organization": "Sample Company",
+          "location": "Sample City",
+          "dates": "2020 to 2024",
+          "bullets": ["Did a sample thing.", "Did another sample thing."]
+        },
+        { "title": "Entry with a title only" }
+      ]
+    },
+    {
+      "heading": "Skills",
+      "rows": [{ "label": "Languages", "value": "Python, SQL" }]
+    },
+    {
+      "heading": "Other",
+      "paragraphs": ["A sample paragraph."]
+    }
+  ]
+}
