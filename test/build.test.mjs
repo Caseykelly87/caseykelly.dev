@@ -38,6 +38,7 @@ describe('the fixture site', () => {
     assert.match(html, /<h4>Sample Title<\/h4>/);
     assert.match(html, /<span>Sample Company, Sample City<\/span><span class="dates">2020 to 2024<\/span>/);
     assert.match(html, /<h4>Entry with a title only<\/h4>\n\s*<\/div>/);
+    assert.match(html, /<p class="entry-details">Python, SQL<\/p>/);
     assert.match(html, /<dt>Languages<\/dt><dd>Python, SQL<\/dd>/);
     assert.match(html, /<p>A sample paragraph.<\/p>/);
     assert.match(html, /<p class="resume-summary">A sample summary.<\/p>/);

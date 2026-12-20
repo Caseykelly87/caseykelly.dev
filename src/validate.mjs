@@ -106,6 +106,8 @@ export function validateProjects(projects) {
 // The resume is a list of sections. A section holds entries (jobs,
 // schooling, projects), a list of label and value rows (skills), or
 // plain paragraphs, so any resume layout fits without a code change.
+// An entry has a title and may have an organization, a location,
+// dates, a line of details and bullets.
 export function validateResume(resume) {
   const problems = [];
   if (!resume || typeof resume !== 'object') return ['resume.json must hold an object'];
@@ -140,7 +142,7 @@ export function validateResume(resume) {
         }
       } else {
         if (!isText(item?.title)) problems.push(`${itemAt}.title must be text`);
-        for (const key of ['organization', 'location', 'dates']) {
+        for (const key of ['organization', 'location', 'dates', 'details']) {
           if (item?.[key] !== undefined && !isText(item[key])) {
             problems.push(`${itemAt}.${key} must be text when present`);
           }

@@ -43,11 +43,11 @@ Each change is one file. Run `npm test` afterwards.
   `tags` and `repoUrl` are optional. Cards appear in the order of the file.
 
 - **Replace the resume text:** replace `content/resume.json`. It holds an optional `summary` and a list of `sections`. Each section has a `heading` and one of:
-  - `entries`: jobs, schooling or projects, each with a `title` and optional `organization`, `location`, `dates` and `bullets`;
+  - `entries`: jobs, schooling or projects, each with a `title` and optional `organization`, `location`, `dates`, `details` (one line, such as the tools used) and `bullets`;
   - `rows`: label and value pairs, for skills;
   - `paragraphs`: plain text.
 
-- **Replace the resume PDF:** put the new file at `public/resume.pdf`. Visitors download it as `Casey-Kelly-resume.pdf`. The current file was printed from this page's print stylesheet: open the page, print it and save it as a PDF to make a matching one. Check that it holds no phone number or street address before you commit it.
+- **Replace the resume PDF:** put the new file at `public/resume.pdf`. Visitors download it as `Casey-Kelly-resume.pdf`. Check that it holds no phone number or street address before you commit it. Printing the page itself also gives a plain resume, from the print stylesheet.
 
 - **Add LinkedIn:** set `links.linkedin` in `content/site.json` to the profile's https address. While it is `null`, the page shows no LinkedIn link.
 

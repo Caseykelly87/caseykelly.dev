@@ -71,11 +71,14 @@ function renderEntry(entry) {
   const metaLine = meta || entry.dates
     ? `\n            <p class="entry-meta">${meta ? `<span>${meta}</span>` : ''}${entry.dates ? `<span class="dates">${escapeHtml(entry.dates)}</span>` : ''}</p>`
     : '';
+  const details = entry.details
+    ? `\n            <p class="entry-details">${escapeHtml(entry.details)}</p>`
+    : '';
   const bullets = entry.bullets?.length
     ? `\n            <ul>${entry.bullets.map((b) => `\n              <li>${escapeHtml(b)}</li>`).join('')}\n            </ul>`
     : '';
   return `<div class="entry">
-            <h4>${escapeHtml(entry.title)}</h4>${metaLine}${bullets}
+            <h4>${escapeHtml(entry.title)}</h4>${metaLine}${details}${bullets}
           </div>`;
 }
 
