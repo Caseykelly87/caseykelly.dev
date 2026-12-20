@@ -1,0 +1,14 @@
+[
+  {
+    "id": "knot-shore",
+    "name": "Knot Shore",
+    "lines": [
+      "Retail analytics for a fictional grocery chain in the St. Louis metro area.",
+      "A simulation engine, an ETL with anomaly detection, an API and a web portal, each in its own repository and run together with Postgres.",
+      "A daily job loads the live database, and the portal shows the results."
+    ],
+    "tags": ["Python", "SQL", "dbt", "Postgres", "FastAPI", "Next.js", "Docker"],
+    "liveUrl": "https://knotshore.caseykelly.dev",
+    "repoUrl": "https://github.com/Caseykelly87/knot-shore-platform"
+  }
+]

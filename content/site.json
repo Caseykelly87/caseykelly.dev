@@ -1,0 +1,18 @@
+{
+  "name": "Casey Kelly",
+  "role": "Looking for a backend, data or analytics engineering role.",
+  "location": "St. Louis, open to remote work.",
+  "title": "Casey Kelly: backend, data and analytics engineering",
+  "description": "Casey Kelly, looking for a backend, data or analytics engineering role in St. Louis or remote. Resume and live projects.",
+  "url": "https://caseykelly.dev",
+  "email": "Caseykelly87@gmail.com",
+  "pitch": [
+    "I am looking for a backend, data or analytics engineering role in St. Louis or remote.",
+    "My main project is Knot Shore, a retail analytics platform for a fictional grocery chain, built as four services: a data simulator, an ETL with anomaly detection, an API and a web portal.",
+    "A daily job loads its live database, and the portal shows the results."
+  ],
+  "links": {
+    "github": "https://github.com/Caseykelly87",
+    "linkedin": null
+  }
+}
