@@ -24,6 +24,15 @@ describe('the repository text', () => {
     const offenders = textFiles().filter((file) => /[\u2013\u2014]/.test(readFileSync(file, 'utf8')));
     assert.deepEqual(offenders.map((file) => relative(ROOT, file)), []);
   });
+
+  // The stylesheet and workflow checks match text across line ends, so a
+  // checkout with CRLF endings (git's default on Windows) fails them.
+  it('is checked out with LF line endings on every system', () => {
+    const attributes = readFileSync(join(ROOT, '.gitattributes'), 'utf8');
+    assert.match(attributes, /^\* text=auto eol=lf$/m);
+    const offenders = textFiles().filter((file) => readFileSync(file, 'utf8').includes('\r\n'));
+    assert.deepEqual(offenders.map((file) => relative(ROOT, file)), []);
+  });
 });
 
 // WCAG 2.1 relative luminance and contrast ratio.

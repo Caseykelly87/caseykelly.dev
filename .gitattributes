@@ -1,0 +1,4 @@
+# Text files are checked out with LF line endings on every system. The
+# tests match text across line ends, so a CRLF checkout fails them.
+* text=auto eol=lf
+*.pdf binary
