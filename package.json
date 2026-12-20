@@ -1,0 +1,15 @@
+{
+  "name": "caseykelly-dev",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Casey Kelly's landing page: who he is, his resume and links to his live projects.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node src/build.mjs",
+    "check": "node src/build.mjs --check",
+    "test": "node --test \"test/**/*.test.mjs\""
+  }
+}
