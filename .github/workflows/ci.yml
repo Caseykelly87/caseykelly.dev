@@ -1,0 +1,57 @@
+name: ci
+
+# Every pull request into main runs the tests and the build. The gate
+# job at the end is the one check to require on main: it passes when
+# every job it needs passed and fails when any of them failed or was
+# cancelled.
+on:
+  pull_request:
+    branches: [main]
+
+# Read-only token: no job here writes to the repository.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the merge commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+
+      # There are no packages to install: the build and the tests use
+      # only Node's own modules.
+      - name: Run the tests
+        run: npm test
+
+      - name: Build the site
+        run: npm run build
+
+  gate:
+    if: always()
+    needs: [test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fail if a job failed or was cancelled
+        shell: bash
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          echo "$RESULTS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          if echo "$RESULTS" | jq -e 'any(.[]; .result != "success")' > /dev/null; then
+            echo "::error::A job this gate needs did not pass."
+            exit 1
+          fi
