@@ -123,6 +123,16 @@ describe('the pull request workflow', () => {
     assert.match(workflow, /\n  gate:\n    if: always\(\)\n    needs: \[test\]/);
   });
 
+  // Node 20 does not expand the glob in the test script, so the
+  // version is named where a version manager and the install read it.
+  it('runs on the Node version that .nvmrc and package.json name', () => {
+    const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+    const nvmrc = readFileSync(join(ROOT, '.nvmrc'), 'utf8').trim();
+    assert.match(nvmrc, /^\d+$/);
+    assert.equal(pkg.engines.node, `>=${nvmrc}`);
+    assert.match(workflow, new RegExp(`node-version: "${nvmrc}"\n`));
+  });
+
   it('pins every action to a commit', () => {
     const uses = [...workflow.matchAll(/uses: (\S+)/g)].map((m) => m[1]);
     assert.ok(uses.length > 0);

@@ -53,7 +53,9 @@ Each change is one file. Run `npm test` afterwards.
 
 ## Running it
 
-You need Node 22 or later.
+You need Node 22 or later; `.nvmrc` names it for `nvm use` or `fnm use`. Older versions do not find the test files.
+
+On Windows, a checkout made before `.gitattributes` pinned LF line endings keeps its CRLF files, and the tests fail on them. Clone again, or with nothing uncommitted run `git rm --cached -r . && git reset --hard` once to check the files out again.
 
 ```bash
 npm test          # content checks, page checks, contrast, workflow
