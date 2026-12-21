@@ -2,10 +2,11 @@
 // its hosting settings.
 
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, relative } from 'node:path';
 import { describe, it } from 'node:test';
 import { ROOT } from '../src/build.mjs';
+import { FIXTURE_ROOT } from './helpers.mjs';
 
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'dist']);
 const TEXT_TYPES = new Set(['.md', '.mjs', '.js', '.json', '.css', '.html', '.svg', '.txt', '.yml', '.yaml', '']);
@@ -21,6 +22,15 @@ function textFiles(dir = ROOT) {
 describe('the repository text', () => {
   it('uses no en or em dash anywhere', () => {
     const offenders = textFiles().filter((file) => /[\u2013\u2014]/.test(readFileSync(file, 'utf8')));
+    assert.deepEqual(offenders.map((file) => relative(ROOT, file)), []);
+  });
+
+  // The stylesheet and workflow checks match text across line ends, so a
+  // checkout with CRLF endings (git's default on Windows) fails them.
+  it('is checked out with LF line endings on every system', () => {
+    const attributes = readFileSync(join(ROOT, '.gitattributes'), 'utf8');
+    assert.match(attributes, /^\* text=auto eol=lf$/m);
+    const offenders = textFiles().filter((file) => readFileSync(file, 'utf8').includes('\r\n'));
     assert.deepEqual(offenders.map((file) => relative(ROOT, file)), []);
   });
 });
@@ -113,9 +123,27 @@ describe('the pull request workflow', () => {
     assert.match(workflow, /\n  gate:\n    if: always\(\)\n    needs: \[test\]/);
   });
 
+  // Node 20 does not expand the glob in the test script, so the
+  // version is named where a version manager and the install read it.
+  it('runs on the Node version that .nvmrc and package.json name', () => {
+    const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+    const nvmrc = readFileSync(join(ROOT, '.nvmrc'), 'utf8').trim();
+    assert.match(nvmrc, /^\d+$/);
+    assert.equal(pkg.engines.node, `>=${nvmrc}`);
+    assert.match(workflow, new RegExp(`node-version: "${nvmrc}"\n`));
+  });
+
   it('pins every action to a commit', () => {
     const uses = [...workflow.matchAll(/uses: (\S+)/g)].map((m) => m[1]);
     assert.ok(uses.length > 0);
     for (const action of uses) assert.match(action, /@[0-9a-f]{40}$/, action);
+  });
+});
+
+describe('the test helpers', () => {
+  // A file URL's pathname is not a file path on Windows: it starts with
+  // a slash before the drive letter and keeps percent escapes.
+  it('name the fixture site by a path that exists on this system', () => {
+    assert.ok(existsSync(join(FIXTURE_ROOT, 'content', 'site.json')), FIXTURE_ROOT);
   });
 });

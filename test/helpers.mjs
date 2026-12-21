@@ -5,8 +5,9 @@ import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-export const FIXTURE_ROOT = new URL('./fixtures/sample/', import.meta.url).pathname;
+export const FIXTURE_ROOT = fileURLToPath(new URL('./fixtures/sample/', import.meta.url));
 
 export function tempDir() {
   return mkdtempSync(join(tmpdir(), 'caseykelly-dev-'));
